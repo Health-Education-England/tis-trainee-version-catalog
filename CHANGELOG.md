@@ -2,6 +2,12 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.0.13](https://github.com/Health-Education-England/tis-trainee-version-catalog/compare/v0.0.12...v0.0.13) (2026-12-04)
+
+### Features
+
+* add Flamingock dependencies ([8706479](https://github.com/Health-Education-England/tis-trainee-version-catalog/commit/870647956840814afa29f52b4178651cf3875ee0)), references [TIS21-9342](https://github.com/Health-Education-England/tis-trainee-version-catalog/issues/9342) [TIS21-9482](https://github.com/Health-Education-England/tis-trainee-version-catalog/issues/9482)
+
 ## [0.0.12](https://github.com/Health-Education-England/tis-trainee-version-catalog/compare/v0.0.11...v0.0.12) (2026-11-10)
 
 ## [0.0.11](https://github.com/Health-Education-England/tis-trainee-version-catalog/compare/v0.0.10...v0.0.11) (2026-05-08)

@@ -6,7 +6,7 @@ plugins {
 }
 
 group = "uk.nhs.tis.trainee"
-version = "0.0.12"
+version = "0.0.13"
 
 catalog {
   versionCatalog {
