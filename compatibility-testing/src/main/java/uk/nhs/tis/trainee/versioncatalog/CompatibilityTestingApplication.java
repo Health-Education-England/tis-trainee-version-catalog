@@ -21,12 +21,19 @@
 
 package uk.nhs.tis.trainee.versioncatalog;
 
+import io.flamingock.api.annotations.EnableFlamingock;
+import io.flamingock.api.annotations.Stage;
+import io.flamingock.support.mongock.annotations.MongockSupport;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 /**
  * An application for testing version catalog dependency compatibility.
  */
+@EnableFlamingock(
+  stages = @Stage(location = "uk.nhs.tis.trainee.versioncatalog.migration")
+)
+@MongockSupport(targetSystem = "mongo-main", emptyOriginAllowed = "true")
 @SpringBootApplication
 public class CompatibilityTestingApplication {
 

@@ -46,6 +46,13 @@ dependencies {
 
   // PDF
   implementation(libs.bundles.pdf.publishing)
+
+  // Flamingock
+  implementation(platform(libs.flamingock.bom))
+  implementation(libs.bundles.flamingock)
+
+  annotationProcessor(platform(libs.flamingock.bom))
+  annotationProcessor(libs.bundles.flamingock.processors)
 }
 
 java {
@@ -66,6 +73,7 @@ testing {
         implementation("org.springframework.boot:spring-boot-testcontainers")
         implementation("org.testcontainers:localstack")
         implementation("org.testcontainers:mongodb")
+        implementation(libs.flamingock.springboot.test.support)
       }
     }
 

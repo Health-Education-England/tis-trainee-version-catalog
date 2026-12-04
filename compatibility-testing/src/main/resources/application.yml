@@ -1,2 +1,7 @@
 server:
   port: 0
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb://admin:pwd@localhost:27017/version_catalog?authSource=admin&retryWrites=false

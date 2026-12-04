@@ -43,6 +43,21 @@ dependencies {
 }
 ```
 
+### Importing Flamingock
+Flamingock requires several dependencies to be configured together. A BOM and dependency bundles are
+provided to simplify setup.
+```kotlin
+dependencies {
+  implementation(platform(libs.flamingock.bom))
+  implementation(libs.bundles.flamingock)
+
+  annotationProcessor(platform(libs.flamingock.bom))
+  annotationProcessor(libs.bundles.flamingock.processors)
+
+  testImplementation(libs.flamingock.springboot.test.support)
+}
+```
+
 ## Publishing the Catalog
 Publishing the catalog is currently an automated process, with a manual trigger.
 The `Publish to Maven Central` workflow will automatically increment the version
