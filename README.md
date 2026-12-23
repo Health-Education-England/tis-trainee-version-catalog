@@ -16,7 +16,7 @@ dependencyResolutionManagement {
 
   versionCatalogs {
     create("libs") {
-      from("uk.nhs.tis.trainee:tis-trainee-version-catalog:0.1.0")
+      from("uk.nhs.tis.trainee:version-catalog:0.1.0")
     }
   }
 }
