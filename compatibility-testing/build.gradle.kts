@@ -42,7 +42,6 @@ dependencies {
   // Amazon AWS
   implementation("io.awspring.cloud:spring-cloud-aws-starter-sqs")
   implementation("io.awspring.cloud:spring-cloud-aws-starter-sns")
-  implementation(libs.bundles.aws.xray)
 
   // PDF
   implementation(libs.bundles.pdf.publishing)
@@ -66,19 +65,18 @@ testing {
   suites {
 
     register<JvmTestSuite>("integrationTest") {
-      useJUnitJupiter()
       dependencies {
         implementation(project())
         implementation("org.springframework.boot:spring-boot-starter-test")
         implementation("org.springframework.boot:spring-boot-testcontainers")
-        implementation("org.testcontainers:localstack")
-        implementation("org.testcontainers:mongodb")
+        implementation("org.testcontainers:testcontainers-localstack")
+        implementation("org.testcontainers:testcontainers-mongodb")
         implementation(libs.flamingock.springboot.test.support)
       }
     }
 
     // Include implementation dependencies.
-    val integrationTestImplementation by configurations.getting {
+    val integrationTestImplementation = configurations.getByName("integrationTestImplementation") {
       extendsFrom(configurations.implementation.get())
     }
   }
