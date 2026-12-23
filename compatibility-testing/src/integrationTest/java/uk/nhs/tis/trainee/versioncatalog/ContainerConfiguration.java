@@ -21,15 +21,15 @@
 
 package uk.nhs.tis.trainee.versioncatalog;
 
-import static org.testcontainers.containers.localstack.LocalStackContainer.Service.SQS;
 import static org.testcontainers.utility.DockerImageName.parse;
 
 import org.springframework.boot.test.context.TestConfiguration;
 import org.springframework.boot.testcontainers.service.connection.ServiceConnection;
 import org.springframework.context.annotation.Bean;
 import org.springframework.test.context.DynamicPropertyRegistrar;
-import org.testcontainers.containers.MongoDBContainer;
-import org.testcontainers.containers.localstack.LocalStackContainer;
+import org.testcontainers.localstack.LocalStackContainer;
+import org.testcontainers.mongodb.MongoDBContainer;
+import software.amazon.awssdk.services.sqs.SqsClient;
 
 /**
  * Configuration for the required test containers.
@@ -46,7 +46,7 @@ public class ContainerConfiguration {
   LocalStackContainer localStackContainer() {
     return new LocalStackContainer(
       parse("localstack/localstack:3"))
-      .withServices(SQS);
+      .withServices(SqsClient.SERVICE_NAME);
   }
 
   /**
@@ -62,7 +62,7 @@ public class ContainerConfiguration {
       registry.add("spring.cloud.aws.credentials.access-key", container::getAccessKey);
       registry.add("spring.cloud.aws.credentials.secret-key", container::getSecretKey);
       registry.add("spring.cloud.aws.sqs.endpoint",
-        () -> container.getEndpointOverride(SQS).toString());
+        () -> container.getEndpoint().toString());
       registry.add("spring.cloud.aws.sqs.enabled", () -> true);
     };
   }
@@ -75,6 +75,6 @@ public class ContainerConfiguration {
   @Bean
   @ServiceConnection
   MongoDBContainer mongoContainer() {
-    return new MongoDBContainer(parse("mongo:5"));
+    return new MongoDBContainer(parse("mongo:5")).withReplicaSet();
   }
 }
