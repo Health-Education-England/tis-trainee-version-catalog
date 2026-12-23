@@ -2,6 +2,24 @@
 
 All notable changes to this project will be documented in this file. See [commit-and-tag-version](https://github.com/absolute-version/commit-and-tag-version) for commit guidelines.
 
+## [0.1.0](https://github.com/Health-Education-England/tis-trainee-version-catalog/compare/v0.0.13...v0.1.0) (2026-12-23)
+
+### ⚠ BREAKING CHANGES
+
+* Removed the Mongock and AWS X-Ray catalog dependencies
+  and their associated bundles, these will soon reach end of support/life.
+  Mongock is replaced by Flamingock, X-Ray has no current replacement
+  available in this catalog.
+
+  See individual dependency migration guides for full migration steps.
+
+  [TIS21-9343](https://github.com/Health-Education-England/tis-trainee-version-catalog/issues/9343)
+  [TIS21-9692](https://github.com/Health-Education-England/tis-trainee-version-catalog/issues/9692)
+
+### Features
+
+* upgrade to Spring Boot 4 ([9ad0862](https://github.com/Health-Education-England/tis-trainee-version-catalog/commit/9ad0862df072d7cc68d686388936a74714ea52b0)), references [TIS21-9343](https://github.com/Health-Education-England/tis-trainee-version-catalog/issues/9343) [TIS21-9692](https://github.com/Health-Education-England/tis-trainee-version-catalog/issues/9692)
+
 ## [0.0.13](https://github.com/Health-Education-England/tis-trainee-version-catalog/compare/v0.0.12...v0.0.13) (2026-12-04)
 
 ### Features
